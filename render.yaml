@@ -1,0 +1,25 @@
+# Render.com blueprint - free deploy for the CCM Integration API demo.
+# 1. Push this project to a GitHub repo.
+# 2. On render.com: New + -> Blueprint -> pick the repo. Render reads this file.
+# The service starts in MOCK mode (no env vars needed) and serves the 100-record
+# demo catalogue at /docs. To go live later, add the CCM_* env vars in the
+# Render dashboard.
+services:
+  - type: web
+    name: ccm-integration-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      # Demo runs in mock mode. Uncomment and fill these to go live:
+      # - key: CCM_URL
+      #   sync: false
+      # - key: CCM_USERNAME
+      #   sync: false
+      # - key: CCM_PASSWORD
+      #   sync: false
+      # - key: CCM_PRIVATE_KEY
+      #   sync: false

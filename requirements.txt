@@ -1,0 +1,11 @@
+fastapi==0.139.0
+uvicorn==0.49.0
+pydantic==2.13.4
+pydantic-settings==2.14.2
+python-dotenv==1.2.2
+
+# SOAP client for the CCM Web Service. Used automatically by
+# app/clients/ccm_client.py once the CCM credentials are set in .env.
+# It is imported lazily, so the app still runs in mock mode even if this is
+# not installed -- but installing it now means zero setup at go-live.
+zeep==4.2.1

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+.mypy_cache/
+.pytest_cache/
+.DS_Store
+
+# Runtime queue of screening results not yet pushed to CCM
+pending_results.json
